@@ -1,0 +1,41 @@
+#include <stdio.h>
+int main() {
+  FILE *fptr;
+ char question[200];
+ char ans1, ans2, ans3;
+ int score = 0;
+ fptr = fopen("quiz.txt", "w");
+ fprintf(fptr, "Q1. Who is the best batsmen in the world?\n");
+fprintf(fptr, "a) kl rahul \nb) virat kohli \nc) ms dhoni \n");
+
+ fprintf(fptr, "Q2.who won the first world cup for India ?\n");
+ fprintf(fptr, "a)ms dhoni \nb) kapil dev \nc) rohit sharma \n");   fclose(fptr);
+ fptr = fopen("quiz.txt", "r");
+ printf("\n===== lets play A QUIZ =====\n"); 
+
+ fgets(question, 200, fptr);
+  printf("\n%s", question);
+    for (int i = 0; i < 3; i++) {
+    fgets(question, 200, fptr);
+    printf("%s", question);
+  }
+ printf("Your answer: ");
+scanf(" %c", &ans1);
+ if (ans1 == 'b') score++;
+ fgets(question, 200, fptr);
+ printf("\n%s", question);
+for (int i = 0; i < 3; i++) {
+fgets(question, 200, fptr);
+ printf("%s", question);
+ }
+printf("Your answer: ");
+ scanf(" %c", &ans2);
+ if (ans2 == 'b') score++;
+ fptr = fopen("quiz.txt", "a");
+ fprintf(fptr, "\n--- USER ANSWERS ---\n");
+fprintf(fptr, "Q1 Answer: %c\n", ans1);
+fprintf(fptr, "Q2 Answer: %c\n", ans2);
+ fprintf(fptr, "Final Score: %d/3\n", score);
+  fclose(fptr);
+  printf("\n===== QUIZ COMPLETED =====\nYour Score: %d / 2\n", score); return 0;
+}
